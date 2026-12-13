@@ -8,7 +8,12 @@ dan menyediakan shell sederhana serta desktop XFCE lewat VNC.
 - `LinuxInstaller.kt`: unduh + ekstrak rootfs, membuat skrip setup desktop dan VNC
 - `MainActivity.kt`  : UI (tombol Pasang / Shell / Desktop, konsol teks)
 
-## Yang WAJIB Anda siapkan sebelum build
+## Binary proot (otomatis di CI)
+Workflow GitHub Actions mengambil `proot` dan `libtalloc` aarch64 dari repositori paket Termux
+bila berkas di bawah belum ada di repo (belum teruji; periksa log langkah "Siapkan binary proot").
+Bagian berikut hanya perlu jika Anda ingin menyediakannya sendiri.
+
+## Menyediakan binary proot sendiri
 Binary proot tidak disertakan. Taruh dua berkas ini (arsitektur aarch64) di
 `app/src/main/jniLibs/arm64-v8a/` dengan nama persis:
 

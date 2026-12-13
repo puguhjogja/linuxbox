@@ -33,6 +33,7 @@ class ProotRunner(private val ctx: Context) {
         val pb = ProcessBuilder(cmd).redirectErrorStream(true)
         pb.environment().apply {
             put("PROOT_TMP_DIR", tmp.absolutePath)
+            put("LD_LIBRARY_PATH", nativeDir) // agar libtalloc.so ditemukan
             if (loader.exists()) put("PROOT_LOADER", loader.absolutePath)
         }
         return pb
